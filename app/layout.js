@@ -8,7 +8,7 @@ import CookieConsent from "@/components/CookieConsent";
 import BookingConversion from "@/components/BookingConversion";
 import { basePath } from "@/lib/basePath";
 import { siteConfig } from "@/lib/siteConfig";
-import { consentDefaultScript, gtmHeadScript } from "@/lib/tracking";
+import { consentDefaultScript, gtmLoaderScript } from "@/lib/tracking";
 
 // Tag Manager loads only in the live build, so local development does not
 // send visits to the container.
@@ -66,25 +66,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${newsreader.variable} ${archivo.variable}`}>
       {/* Plain inline scripts, written straight into the static HTML head so they
-          run before anything else. (next/script's beforeInteractive defers them
-          until Next's own runtime has loaded, which is too late for Tag Manager.)
-          Order matters: consent defaults first, then Tag Manager. */}
+          run before anything else. Order matters: consent defaults first, then
+          the Tag Manager loader, which loads nothing without permission. There is
+          deliberately no <noscript> fallback: without JavaScript a visitor cannot
+          give consent, so Google must not be contacted. */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentDefaultScript() }} />
-        {loadGtm && <script dangerouslySetInnerHTML={{ __html: gtmHeadScript(siteConfig.gtmId) }} />}
+        {loadGtm && <script dangerouslySetInnerHTML={{ __html: gtmLoaderScript(siteConfig.gtmId) }} />}
       </head>
       <body>
-        {loadGtm && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${siteConfig.gtmId}`}
-              title="Google Tag Manager"
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        )}
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

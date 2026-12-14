@@ -27,6 +27,10 @@ export default function BookingConversion() {
         reported.add(reference);
       }
 
+      // Without permission Tag Manager is not loaded. Do not queue the event,
+      // or it would be sent if the visitor accepted later.
+      if (!window.rgGtmLoaded) return;
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "generate_lead" });
     }

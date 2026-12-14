@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { basePath } from "@/lib/basePath";
 import {
   OPEN_SETTINGS_EVENT,
+  clearUnconsentedStorage,
   getConsentSnapshot,
   getServerConsentSnapshot,
   saveConsent,
@@ -27,6 +28,10 @@ export default function CookieConsent() {
   // Tick boxes are unticked unless the visitor has previously allowed the purpose.
   const [ticked, setTicked] = useState({ analytics: false, advertising: false });
   const headingRef = useRef(null);
+
+  useEffect(() => {
+    clearUnconsentedStorage();
+  }, []);
 
   useEffect(() => {
     const reopen = () => {

@@ -76,18 +76,18 @@ export default function PrivacyPolicy() {
                 yourself or revealing any personal information.
               </p>
               <p>
-                This website uses Google Tag Manager, a service provided by Google, to run two
-                optional tools: analytics and advertising measurement. Both are switched off
+                This website can use Google Tag Manager, a service provided by Google, for two
+                optional purposes: analytics and advertising measurement. Both are switched off
                 unless you allow them in the cookie notice, and you can allow one without the
-                other. While they are off, Google tags still load and may send Google limited
-                information without using cookies, such as the page visited, the time, your
-                browser type, your IP address and whether a booking was completed.
+                other. Google&apos;s tags are not loaded, and nothing is sent to Google through
+                them, unless you allow a purpose that uses them.
               </p>
               <ul>
                 <li>
                   <strong>Analytics</strong> helps us understand how visitors use this website.
-                  Cookies: <code>_ga</code> and names beginning <code>_ga_</code>, kept for up to
-                  two years.
+                  We do not currently run an analytics tool. If we add one, it will run only if
+                  you allow analytics, using cookies named <code>_ga</code> and beginning{" "}
+                  <code>_ga_</code>, kept for up to two years.
                 </li>
                 <li>
                   <strong>Advertising measurement</strong> lets Google Ads record that you arrived
@@ -98,7 +98,8 @@ export default function PrivacyPolicy() {
               </ul>
               <p>
                 We rely on your consent for both. We do not send Google your name, email address,
-                telephone number or financial details. Google may process information outside the
+                telephone number or financial details, or anything you type into our booking
+                assistant or calendar. Google may process information outside the
                 UK; see{" "}
                 <a
                   href="https://business.safety.google/privacy/"
@@ -111,8 +112,9 @@ export default function PrivacyPolicy() {
               </p>
               <p>
                 You can change or withdraw your choices at any time using &ldquo;Cookie
-                settings&rdquo; at the foot of any page. When you withdraw, we stop further use and
-                delete the Google cookies this website set on your device. This does not affect
+                settings&rdquo; at the foot of any page. When you withdraw, we delete the Google
+                cookies this website set on your device and reload the page without Google&apos;s
+                tags. This does not affect
                 processing carried out before you withdrew. Your choice is remembered in your
                 browser for about six months.
               </p>
