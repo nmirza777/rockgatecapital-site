@@ -1,5 +1,6 @@
 import BrandMark from "./BrandMark";
 import ObfuscatedEmail from "./ObfuscatedEmail";
+import CookieSettingsButton from "./CookieSettingsButton";
 import {
   siteConfig,
   getRegulatoryStatement,
@@ -104,6 +105,7 @@ export default function Footer() {
           </span>
           <div className="footer-bottom__links">
             <a href={`${basePath}/privacy`}>Privacy Policy</a>
+            <CookieSettingsButton />
             <a href={siteConfig.principalRegisterUrl} target="_blank" rel="noopener noreferrer">
               Principal FCA Register entry
             </a>

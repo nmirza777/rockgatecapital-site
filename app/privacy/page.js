@@ -76,10 +76,16 @@ export default function PrivacyPolicy() {
                 yourself or revealing any personal information.
               </p>
               <p>
-                This website does not use analytics, tracking or profiling cookies to build a
-                personal browsing profile. The one exception is the Calendly booking calendar
-                embedded in the contact section, which may set its own cookies to let you book a
-                call directly — see &ldquo;Who your information is shared with&rdquo; below.
+                This website uses Google Tag Manager. Analytics cookies and similar technologies,
+                set through Google Tag Manager, are switched off unless you choose &ldquo;Accept
+                analytics&rdquo; in the cookie notice. If you accept, they help us understand how
+                visitors use this website, and Google may process that information outside the
+                UK. You can change your choice at any time using &ldquo;Cookie settings&rdquo; at
+                the foot of any page. We do not use cookies on this website to advertise to you or
+                to build a profile of you for advertising. The one other exception is the
+                Calendly booking calendar embedded in the contact section, which may set its own
+                cookies to let you book a call directly — see &ldquo;Who your information is
+                shared with&rdquo; below.
               </p>
               <p>
                 Should you contact us by telephone, email, WhatsApp or by booking a call through
