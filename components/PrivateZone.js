@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
+import { keepClickIdsOn } from "@/lib/clickIds";
 
 // Renders its children inside a "closed shadow root": a sealed part of the page
 // that other scripts, including Google tags, cannot read. Used for the booking
@@ -22,6 +23,7 @@ export default function PrivateZone({ children }) {
         .forEach((node) => root.appendChild(node.cloneNode(true)));
       inner = document.createElement("div");
       root.appendChild(inner);
+      keepClickIdsOn(inner); // the page-wide watcher cannot see inside here
       containers.set(host, inner);
     }
     setContainer(inner);
