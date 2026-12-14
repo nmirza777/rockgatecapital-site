@@ -76,16 +76,52 @@ export default function PrivacyPolicy() {
                 yourself or revealing any personal information.
               </p>
               <p>
-                This website uses Google Tag Manager. Analytics cookies and similar technologies,
-                set through Google Tag Manager, are switched off unless you choose &ldquo;Accept
-                analytics&rdquo; in the cookie notice. If you accept, they help us understand how
-                visitors use this website, and Google may process that information outside the
-                UK. You can change your choice at any time using &ldquo;Cookie settings&rdquo; at
-                the foot of any page. We do not use cookies on this website to advertise to you or
-                to build a profile of you for advertising. The one other exception is the
-                Calendly booking calendar embedded in the contact section, which may set its own
-                cookies to let you book a call directly — see &ldquo;Who your information is
-                shared with&rdquo; below.
+                This website can use Google Tag Manager, a service provided by Google, for two
+                optional purposes: analytics and advertising measurement. Both are switched off
+                unless you allow them in the cookie notice, and you can allow one without the
+                other. Google&apos;s tags are not loaded, and nothing is sent to Google through
+                them, unless you allow a purpose that uses them.
+              </p>
+              <ul>
+                <li>
+                  <strong>Analytics</strong> helps us understand how visitors use this website.
+                  We do not currently run an analytics tool. If we add one, it will run only if
+                  you allow analytics, using cookies named <code>_ga</code> and beginning{" "}
+                  <code>_ga_</code>, kept for up to two years.
+                </li>
+                <li>
+                  <strong>Advertising measurement</strong> lets Google Ads record that you arrived
+                  from one of our adverts and tell us whether that visit led to a booked call.
+                  Cookies: names beginning <code>_gcl_</code>, kept for up to 90 days. We do not
+                  use this to show you personalised adverts or to build remarketing audiences.
+                </li>
+              </ul>
+              <p>
+                We rely on your consent for both. We do not send Google your name, email address,
+                telephone number or financial details, or anything you type into our booking
+                assistant or calendar. Google may process information outside the
+                UK; see{" "}
+                <a
+                  href="https://business.safety.google/privacy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  how Google uses information
+                </a>{" "}
+                and the safeguards it applies.
+              </p>
+              <p>
+                You can change or withdraw your choices at any time using &ldquo;Cookie
+                settings&rdquo; at the foot of any page. When you withdraw, we delete the Google
+                cookies this website set on your device and reload the page without Google&apos;s
+                tags. This does not affect
+                processing carried out before you withdrew. Your choice is remembered in your
+                browser for about six months.
+              </p>
+              <p>
+                Separately, the Calendly booking calendar embedded in the contact section may set
+                its own cookies to let you book a call directly — see &ldquo;Who your information
+                is shared with&rdquo; below.
               </p>
               <p>
                 Should you contact us by telephone, email, WhatsApp or by booking a call through
@@ -199,6 +235,10 @@ export default function PrivacyPolicy() {
                 information (such as IP address and browser details) to provide that service, and
                 if you book a call you will share your name, email address and chosen time with
                 them. Calendly&apos;s own privacy policy applies to that processing.
+              </p>
+              <p>
+                Google provides the tag management, analytics and advertising measurement
+                services described under &ldquo;Website&rdquo; above.
               </p>
               <p>We do not sell personal information.</p>
             </section>
