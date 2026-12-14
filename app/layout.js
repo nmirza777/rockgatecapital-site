@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadAssistant from "@/components/LeadAssistant";
 import CookieConsent from "@/components/CookieConsent";
+import BookingConversion from "@/components/BookingConversion";
 import { basePath } from "@/lib/basePath";
 import { siteConfig } from "@/lib/siteConfig";
 import { consentDefaultScript, gtmHeadScript } from "@/lib/tracking";
@@ -91,6 +92,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <CookieConsent />
+        <BookingConversion />
         <LeadAssistant />
         <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
       </body>
