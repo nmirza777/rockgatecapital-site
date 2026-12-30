@@ -761,7 +761,7 @@ section.content-section {
   padding-top: 125%;
 }
 
-.adviser__photo img {
+.adviser__photo > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -794,21 +794,29 @@ section.content-section {
   font-size: 13px;
 }
 
-.adviser__badge-link {
-  display: inline-block;
-  margin: 0 0 22px;
-  border-radius: 8px;
+.adviser__photo .adviser__badge-link {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s ease;
 }
 
-.adviser__badge-link:hover,
-.adviser__badge-link:focus-visible {
+.adviser__photo .adviser__badge-link:hover,
+.adviser__photo .adviser__badge-link:focus-visible {
   transform: translateY(-2px);
 }
 
 .adviser__badge {
   display: block;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
 }
 
 .adviser__content > p {
