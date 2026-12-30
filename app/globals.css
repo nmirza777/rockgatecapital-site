@@ -351,9 +351,10 @@ button {
 .hero h1 {
   max-width: 760px;
   margin-top: 18px;
-  font-size: clamp(44px, 6.2vw, 74px);
+  /* 58px just above phone width, easing to 56px from 1024px upwards. */
+  font-size: clamp(56px, calc(62px - 0.6vw), 58px);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.08;
 }
 
 .hero__copy {
@@ -395,7 +396,7 @@ button {
 
 .hero-art__architecture {
   position: absolute;
-  inset: 34px 34px 120px;
+  inset: 34px 34px 152px;
 }
 
 .hero-art__gate {
@@ -483,7 +484,8 @@ button {
   display: block;
   margin-top: 8px;
   color: #b9c4bf;
-  font-size: 13px;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .trust-strip {
@@ -1118,6 +1120,36 @@ section.content-section {
   gap: 18px;
 }
 
+/* Desktop: less space above the headline so both buttons show on a laptop
+   screen, and the line above the headline stays on one line. */
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 36px;
+  }
+  .hero__grid {
+    align-items: start;
+  }
+  .hero .eyebrow {
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .hero h1 {
+    margin-top: 14px;
+  }
+  .hero__copy {
+    margin-top: 22px;
+  }
+  .hero__actions {
+    margin-top: 26px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero .eyebrow {
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (max-width: 1020px) {
   html {
     scroll-padding-top: 90px;
@@ -1265,6 +1297,7 @@ section.content-section {
   }
   .hero h1 {
     font-size: clamp(42px, 13vw, 58px);
+    line-height: 1.06;
   }
 
   .adviser__content .section-title {
@@ -1282,7 +1315,7 @@ section.content-section {
     min-height: 410px;
   }
   .hero-art__architecture {
-    inset: 24px 24px 114px;
+    inset: 24px 24px 148px;
   }
   .hero-art__label {
     left: 24px;
@@ -1549,6 +1582,13 @@ section.content-section {
   .lead-assistant__booking {
     min-width: unset;
     height: 60vh;
+  }
+}
+
+/* Very narrow phones: the text under the drawing wraps onto more lines. */
+@media (max-width: 360px) {
+  .hero-art__architecture {
+    inset: 24px 24px 186px;
   }
 }
 
