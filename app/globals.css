@@ -747,6 +747,11 @@ section.content-section {
   align-items: center;
 }
 
+.adviser__media {
+  width: 100%;
+  max-width: 260px;
+}
+
 .adviser__photo {
   position: relative;
   width: 100%;
@@ -761,7 +766,7 @@ section.content-section {
   padding-top: 125%;
 }
 
-.adviser__photo img {
+.adviser__photo > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -794,9 +799,11 @@ section.content-section {
   font-size: 13px;
 }
 
+/* The LIBF badge sits centred under the photo. */
 .adviser__badge-link {
-  display: inline-block;
-  margin: 0 0 22px;
+  display: block;
+  width: max-content;
+  margin: 18px auto 0;
   border-radius: 8px;
   transition: transform 0.2s ease;
 }
@@ -808,6 +815,8 @@ section.content-section {
 
 .adviser__badge {
   display: block;
+  width: 68px;
+  height: 68px;
   border-radius: 8px;
 }
 
@@ -1238,6 +1247,7 @@ section.content-section {
     grid-template-columns: 1fr;
   }
 
+  .adviser__media,
   .adviser__photo {
     max-width: 340px;
     margin-inline: auto;

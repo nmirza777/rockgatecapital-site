@@ -181,22 +181,16 @@ export default function Home() {
 
       <section className="content-section adviser" id="about">
         <div className="container adviser__grid">
-          <div className="adviser__photo">
-            <Image
-              src={`${basePath}/advisor.jpg`}
-              alt="Naveed Mirza, Founder and Director of Rockgate Capital"
-              loading="lazy"
-              width={1122}
-              height={1402}
-            />
-          </div>
-          <div className="adviser__content">
-            <div className="section-label">Who you&apos;re working with</div>
-            <h2 className="section-title">Naveed Mirza CeMAP, BEng</h2>
-            <p className="adviser__role">Founder &amp; Director</p>
-            <p className="adviser__credential">
-              CeMAP qualified through the London Institute of Banking &amp; Finance (LIBF)
-            </p>
+          <div className="adviser__media">
+            <div className="adviser__photo">
+              <Image
+                src={`${basePath}/advisor.jpg`}
+                alt="Naveed Mirza, Founder and Director of Rockgate Capital"
+                loading="lazy"
+                width={1122}
+                height={1402}
+              />
+            </div>
             <a
               href={siteConfig.libfBadgeVerifyUrl}
               target="_blank"
@@ -213,6 +207,14 @@ export default function Home() {
                 height={84}
               />
             </a>
+          </div>
+          <div className="adviser__content">
+            <div className="section-label">Who you&apos;re working with</div>
+            <h2 className="section-title">Naveed Mirza CeMAP, BEng</h2>
+            <p className="adviser__role">Founder &amp; Director</p>
+            <p className="adviser__credential">
+              CeMAP qualified through the London Institute of Banking &amp; Finance (LIBF)
+            </p>
             <p>
               Naveed founded Rockgate Capital after 25 years in property development, as a landlord
               and developer in his own right — heavy rebuilds, large extensions and renewable
