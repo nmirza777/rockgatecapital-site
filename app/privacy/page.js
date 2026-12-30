@@ -1,6 +1,7 @@
 import styles from "./privacy.module.css";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import { siteConfig, getComplaintsStatement } from "@/lib/siteConfig";
+import { showEnquiryForm } from "@/lib/enquiryForm";
 
 export const metadata = {
   title: `Privacy Notice | ${siteConfig.companyName}`,
@@ -128,6 +129,13 @@ export default function PrivacyPolicy() {
                 Calendly, we collect and store the personal information you provide, via secure
                 systems, to enable us to respond to and fulfil your request.
               </p>
+              {showEnquiryForm && (
+                <p>
+                  If you use the enquiry form on our website, we collect the name, contact details
+                  and property finance information you enter. We use it to respond to you and
+                  assess the next step.
+                </p>
+              )}
               <p>
                 Any personal information you choose to disclose to us through this website will be
                 processed in accordance with this privacy notice.

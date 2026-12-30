@@ -265,6 +265,19 @@ button {
   transform: scale(1);
 }
 
+.nav__chat {
+  display: none;
+  width: 46px;
+  height: 46px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: 20px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
 .button {
   min-height: 48px;
   display: inline-flex;
@@ -344,16 +357,18 @@ button {
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
-.hero h1 {
+.hero h1,
+.headline {
   max-width: 760px;
   margin-top: 18px;
-  font-size: clamp(44px, 6.2vw, 74px);
-  font-weight: 500;
-  line-height: 1.06;
+  /* 40px on tablets, easing up to 48px from 1024px upwards. */
+  font-size: clamp(40px, calc(23.7px + 2.37vw), 48px);
+  font-weight: 300;
+  line-height: 1.12;
 }
 
 .hero__copy {
@@ -373,11 +388,10 @@ button {
 
 .hero-art {
   position: relative;
-  min-height: 540px;
+  min-height: 470px;
   background: var(--ink);
   color: var(--white);
   overflow: hidden;
-  box-shadow: var(--shadow);
   isolation: isolate;
 }
 
@@ -395,13 +409,14 @@ button {
 
 .hero-art__architecture {
   position: absolute;
-  inset: 34px 34px 120px;
+  inset: 34px 34px 152px;
 }
 
 .hero-art__gate {
   position: absolute;
   width: 68%;
   aspect-ratio: 0.88;
+  max-height: 100%;
   right: 4%;
   bottom: 0;
   border: 2px solid rgba(247, 244, 238, 0.8);
@@ -483,7 +498,8 @@ button {
   display: block;
   margin-top: 8px;
   color: #b9c4bf;
-  font-size: 13px;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .trust-strip {
@@ -533,8 +549,8 @@ section.content-section {
 
 .section-title {
   margin-top: 14px;
-  font-size: clamp(36px, 4.6vw, 53px);
-  line-height: 1.06;
+  font-size: clamp(30px, calc(22px + 1.8vw), 40px);
+  line-height: 1.15;
   max-width: 760px;
 }
 
@@ -855,8 +871,8 @@ section.content-section {
 
 .cta h2 {
   color: var(--white);
-  font-size: clamp(39px, 5vw, 58px);
-  line-height: 1.04;
+  font-size: clamp(30px, calc(22px + 1.8vw), 40px);
+  line-height: 1.12;
   max-width: 760px;
 }
 
@@ -1118,6 +1134,41 @@ section.content-section {
   gap: 18px;
 }
 
+/* Desktop: less space above the headline so both buttons show on a laptop
+   screen, and the line above the headline stays on one line. */
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: 52px;
+  }
+  .hero__grid {
+    align-items: start;
+  }
+  .hero .eyebrow {
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .hero h1 {
+    margin-top: 14px;
+  }
+  .hero h1,
+  .headline {
+    max-width: 9em;
+    line-height: 1.12;
+  }
+  .hero__copy {
+    margin-top: 22px;
+  }
+  .hero__actions {
+    margin-top: 26px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero .eyebrow {
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (max-width: 1020px) {
   html {
     scroll-padding-top: 90px;
@@ -1263,8 +1314,10 @@ section.content-section {
   .hero {
     padding-top: 58px;
   }
-  .hero h1 {
-    font-size: clamp(42px, 13vw, 58px);
+  .hero h1,
+  .headline {
+    font-size: clamp(34px, 10vw, 40px);
+    line-height: 1.12;
   }
 
   .adviser__content .section-title {
@@ -1282,7 +1335,7 @@ section.content-section {
     min-height: 410px;
   }
   .hero-art__architecture {
-    inset: 24px 24px 114px;
+    inset: 24px 24px 148px;
   }
   .hero-art__label {
     left: 24px;
@@ -1358,7 +1411,8 @@ section.content-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow);
+  /* The pale ring keeps the button visible over dark sections. */
+  box-shadow: 0 0 0 1px rgba(247, 244, 238, 0.45), var(--shadow);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
@@ -1367,32 +1421,6 @@ section.content-section {
   background: var(--ink-800);
 }
 
-.lead-assistant__teaser {
-  position: absolute;
-  right: 0;
-  bottom: 72px;
-  width: 240px;
-  background: var(--white);
-  border: 1px solid var(--stone-200);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 16px 18px 18px;
-}
-
-.lead-assistant__teaser p {
-  margin: 4px 0 12px;
-  font-size: 14px;
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-.lead-assistant__teaser .button {
-  width: 100%;
-  min-height: 40px;
-  font-size: 13px;
-}
-
-.lead-assistant__teaser-close,
 .lead-assistant__close {
   position: absolute;
   top: 8px;
@@ -1408,7 +1436,6 @@ section.content-section {
   justify-content: center;
 }
 
-.lead-assistant__teaser-close:hover,
 .lead-assistant__close:hover {
   background: var(--stone-200);
   color: var(--ink);
@@ -1549,6 +1576,27 @@ section.content-section {
   .lead-assistant__booking {
     min-width: unset;
     height: 60vh;
+  }
+}
+
+/* Very narrow phones: the text under the drawing wraps onto more lines. */
+@media (max-width: 360px) {
+  .hero-art__architecture {
+    inset: 24px 24px 186px;
+  }
+}
+
+/* Phones and tablets: the chat button moves into the header, so it never
+   covers text, form fields or warnings. */
+@media (max-width: 1020px) {
+  .nav {
+    gap: 10px;
+  }
+  .nav__chat {
+    display: inline-flex;
+  }
+  .lead-assistant__toggle {
+    display: none;
   }
 }
 

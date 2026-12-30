@@ -53,7 +53,7 @@ export default function Footer() {
             <a href={`${basePath}/#services`}>Residential</a>
             <a href={`${basePath}/#services`}>Buy-to-let</a>
             <a href={`${basePath}/#services`}>Bridging</a>
-            <a href={`${basePath}/#services`}>Commercial</a>
+            <a href={`${basePath}/commercial`}>Commercial</a>
           </div>
 
           <div className="footer-col">
