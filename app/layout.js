@@ -9,11 +9,12 @@ import BookingConversion from "@/components/BookingConversion";
 import ClickIdLinks from "@/components/ClickIdLinks";
 import { basePath } from "@/lib/basePath";
 import { siteConfig } from "@/lib/siteConfig";
+import { isPreview } from "@/lib/enquiryForm";
 import { consentDefaultScript, gtmLoaderScript } from "@/lib/tracking";
 
 // Tag Manager loads only in the live build, so local development does not
 // send visits to the container.
-const loadGtm = Boolean(siteConfig.gtmId) && process.env.NODE_ENV === "production";
+const loadGtm = Boolean(siteConfig.gtmId) && process.env.NODE_ENV === "production" && !isPreview;
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -30,6 +31,8 @@ const archivo = Archivo({
 });
 
 export const metadata = {
+  // A preview copy must never appear in search results.
+  ...(isPreview && { robots: { index: false, follow: false } }),
   metadataBase: new URL("https://rockgatecapital.co.uk"),
   title: `${siteConfig.companyName} | Specialist Property Finance`,
   description:

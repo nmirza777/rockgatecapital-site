@@ -127,7 +127,7 @@ export default function Home() {
                 Owner-occupied premises, semi-commercial property and investment purchases, subject
                 to lender criteria.
               </p>
-              <a className="service-card__link" href="#contact">
+              <a className="service-card__link" href={`${basePath}/commercial`}>
                 Discuss commercial finance →
               </a>
             </article>

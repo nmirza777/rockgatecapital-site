@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import BrandMark from "./BrandMark";
 import ObfuscatedEmail from "./ObfuscatedEmail";
+import { OPEN_ASSISTANT_EVENT } from "./LeadAssistant";
 import { siteConfig, telHref, whatsappHref } from "@/lib/siteConfig";
 import { basePath } from "@/lib/basePath";
 
@@ -89,6 +90,19 @@ export default function Header() {
               <span className="brand__capital">Capital Ltd</span>
             </span>
           </a>
+
+          {/* Shown on phones only, in place of the floating chat button. */}
+          <button
+            className="nav__chat"
+            type="button"
+            aria-label="Open booking assistant"
+            onClick={() => {
+              setMenuOpen(false);
+              window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT));
+            }}
+          >
+            <span aria-hidden="true">💬</span>
+          </button>
 
           <button
             ref={toggleButtonRef}

@@ -13,40 +13,23 @@ const SERVICE_OPTIONS = [
   "Not sure yet",
 ];
 
-const TEASER_DISMISSED_KEY = "rg-assistant-teaser-dismissed";
+// Sent by the chat button in the header on phones.
+export const OPEN_ASSISTANT_EVENT = "rg:open-assistant";
 
 export default function LeadAssistant() {
   const [open, setOpen] = useState(false);
-  const [showTeaser, setShowTeaser] = useState(false);
   const [stage, setStage] = useState("form"); // "form" | "caveat" | "booking"
   const [form, setForm] = useState({ name: "", contact: "", service: SERVICE_OPTIONS[0] });
   const bookingRef = useRef(null);
 
-  useEffect(() => {
-    let dismissed = false;
-    try {
-      dismissed = sessionStorage.getItem(TEASER_DISMISSED_KEY) === "1";
-    } catch {
-      // sessionStorage unavailable — just show the teaser
-    }
-    if (dismissed) return;
-    const timer = setTimeout(() => setShowTeaser(true), 8000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  function dismissTeaser() {
-    setShowTeaser(false);
-    try {
-      sessionStorage.setItem(TEASER_DISMISSED_KEY, "1");
-    } catch {
-      // ignore
-    }
-  }
-
   function openPanel() {
-    dismissTeaser();
     setOpen(true);
   }
+
+  useEffect(() => {
+    window.addEventListener(OPEN_ASSISTANT_EVENT, openPanel);
+    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, openPanel);
+  }, []);
 
   function closePanel() {
     setOpen(false);
@@ -89,23 +72,6 @@ export default function LeadAssistant() {
 
   return (
     <div className="lead-assistant">
-      {showTeaser && !open && (
-        <div className="lead-assistant__teaser">
-          <button
-            type="button"
-            className="lead-assistant__teaser-close"
-            onClick={dismissTeaser}
-            aria-label="Dismiss"
-          >
-            ×
-          </button>
-          <p>👋 Looking for a mortgage? I can help you book a quick call.</p>
-          <button type="button" className="button button--accent" onClick={openPanel}>
-            Get started
-          </button>
-        </div>
-      )}
-
       {!open && (
         <button
           type="button"

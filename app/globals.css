@@ -265,6 +265,19 @@ button {
   transform: scale(1);
 }
 
+.nav__chat {
+  display: none;
+  width: 46px;
+  height: 46px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: 20px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
 .button {
   min-height: 48px;
   display: inline-flex;
@@ -348,7 +361,8 @@ button {
   letter-spacing: -0.025em;
 }
 
-.hero h1 {
+.hero h1,
+.headline {
   max-width: 760px;
   margin-top: 18px;
   /* 58px just above phone width, easing to 56px from 1024px upwards. */
@@ -1136,6 +1150,9 @@ section.content-section {
   .hero h1 {
     margin-top: 14px;
   }
+  .headline {
+    line-height: 1.08;
+  }
   .hero__copy {
     margin-top: 22px;
   }
@@ -1295,7 +1312,8 @@ section.content-section {
   .hero {
     padding-top: 58px;
   }
-  .hero h1 {
+  .hero h1,
+  .headline {
     font-size: clamp(42px, 13vw, 58px);
     line-height: 1.06;
   }
@@ -1391,7 +1409,8 @@ section.content-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow);
+  /* The pale ring keeps the button visible over dark sections. */
+  box-shadow: 0 0 0 1px rgba(247, 244, 238, 0.45), var(--shadow);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
@@ -1400,32 +1419,6 @@ section.content-section {
   background: var(--ink-800);
 }
 
-.lead-assistant__teaser {
-  position: absolute;
-  right: 0;
-  bottom: 72px;
-  width: 240px;
-  background: var(--white);
-  border: 1px solid var(--stone-200);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 16px 18px 18px;
-}
-
-.lead-assistant__teaser p {
-  margin: 4px 0 12px;
-  font-size: 14px;
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-.lead-assistant__teaser .button {
-  width: 100%;
-  min-height: 40px;
-  font-size: 13px;
-}
-
-.lead-assistant__teaser-close,
 .lead-assistant__close {
   position: absolute;
   top: 8px;
@@ -1441,7 +1434,6 @@ section.content-section {
   justify-content: center;
 }
 
-.lead-assistant__teaser-close:hover,
 .lead-assistant__close:hover {
   background: var(--stone-200);
   color: var(--ink);
@@ -1589,6 +1581,20 @@ section.content-section {
 @media (max-width: 360px) {
   .hero-art__architecture {
     inset: 24px 24px 186px;
+  }
+}
+
+/* Phones and tablets: the chat button moves into the header, so it never
+   covers text, form fields or warnings. */
+@media (max-width: 1020px) {
+  .nav {
+    gap: 10px;
+  }
+  .nav__chat {
+    display: inline-flex;
+  }
+  .lead-assistant__toggle {
+    display: none;
   }
 }
 
