@@ -15,10 +15,9 @@ export default function Home() {
             </div>
             <h1>Specialist property finance, arranged properly.</h1>
             <p className="hero__copy">
-              Mortgage advice and specialist property finance for homeowners, individual and
-              portfolio landlords with complex shareholding structures, property investors,
-              developers and business owners. Clear recommendations, carefully researched options
-              and one point of contact from enquiry to completion.
+              Mortgage advice and specialist property finance for homeowners, landlords, property
+              investors, developers and business owners. Clear recommendations and one point of
+              contact from enquiry to completion.
             </p>
             <div className="hero__actions">
               <a className="button button--accent" href="#contact">
