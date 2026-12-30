@@ -142,14 +142,16 @@ export default function Commercial() {
 
       <section className="content-section adviser">
         <div className="container adviser__grid">
-          <div className="adviser__photo">
-            <Image
-              src={`${basePath}/advisor.jpg`}
-              alt="Naveed Mirza, Founder and Director of Rockgate Capital"
-              loading="lazy"
-              width={1122}
-              height={1402}
-            />
+          <div className="adviser__media">
+            <div className="adviser__photo">
+              <Image
+                src={`${basePath}/advisor.jpg`}
+                alt="Naveed Mirza, Founder and Director of Rockgate Capital"
+                loading="lazy"
+                width={1122}
+                height={1402}
+              />
+            </div>
             <a
               href={siteConfig.libfBadgeVerifyUrl}
               target="_blank"
