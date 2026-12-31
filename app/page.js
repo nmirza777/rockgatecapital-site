@@ -3,6 +3,7 @@ import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import CalendlyBooking from "@/components/CalendlyBooking";
 import { siteConfig, telHref } from "@/lib/siteConfig";
 import { basePath } from "@/lib/basePath";
+import CpspBadge from "@/components/CpspBadge";
 
 export default function Home() {
   return (
@@ -191,29 +192,32 @@ export default function Home() {
                 height={1402}
               />
             </div>
-            <a
-              href={siteConfig.libfBadgeVerifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="adviser__badge-link"
-              aria-label="Verify LIBF Certified Mortgage Adviser badge on Credly"
-            >
-              <Image
-                className="adviser__badge"
-                src={`${basePath}/libf-badge.png`}
-                alt="LIBF Certified Mortgage Adviser badge — click to verify on Credly"
-                loading="lazy"
-                width={84}
-                height={84}
-              />
-            </a>
+            <div className="adviser__badges">
+              <a
+                href={siteConfig.libfBadgeVerifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="adviser__badge-link"
+                aria-label="Verify LIBF Certified Mortgage Adviser badge on Credly"
+              >
+                <Image
+                  className="adviser__badge"
+                  src={`${basePath}/libf-badge.png`}
+                  alt="LIBF Certified Mortgage Adviser badge — click to verify on Credly"
+                  loading="lazy"
+                  width={84}
+                  height={84}
+                />
+              </a>
+              <CpspBadge />
+            </div>
           </div>
           <div className="adviser__content">
             <div className="section-label">Who you&apos;re working with</div>
             <h2 className="section-title">Naveed Mirza CeMAP, BEng</h2>
             <p className="adviser__role">Founder &amp; Director</p>
             <p className="adviser__credential">
-              CeMAP qualified through the London Institute of Banking &amp; Finance (LIBF)
+              CeMAP and CPSP qualified through the London Institute of Banking &amp; Finance (LIBF)
             </p>
             <p>
               Naveed founded Rockgate Capital after 25 years in property development, as a landlord

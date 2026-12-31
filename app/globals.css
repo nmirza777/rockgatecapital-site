@@ -799,11 +799,16 @@ section.content-section {
   font-size: 13px;
 }
 
-/* The LIBF badge sits centred under the photo. */
+/* The LIBF badges sit side by side, centred under the photo. */
+.adviser__badges {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
 .adviser__badge-link {
   display: block;
-  width: max-content;
-  margin: 18px auto 0;
   border-radius: 8px;
   transition: transform 0.2s ease;
 }
@@ -815,8 +820,8 @@ section.content-section {
 
 .adviser__badge {
   display: block;
-  width: 68px;
-  height: 68px;
+  width: 84px;
+  height: 84px;
   border-radius: 8px;
 }
 
