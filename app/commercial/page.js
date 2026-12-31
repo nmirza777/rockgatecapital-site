@@ -4,6 +4,7 @@ import styles from "./commercial.module.css";
 import { siteConfig, telHref } from "@/lib/siteConfig";
 import { showEnquiryForm } from "@/lib/enquiryForm";
 import { basePath } from "@/lib/basePath";
+import CpspBadge from "@/components/CpspBadge";
 
 // All wording on this page is copied from the homepage.
 const TITLE = "Commercial Property Finance | Rockgate Capital Ltd";
@@ -152,22 +153,25 @@ export default function Commercial() {
                 height={1402}
               />
             </div>
-            <a
-              href={siteConfig.libfBadgeVerifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="adviser__badge-link"
-              aria-label="Verify LIBF Certified Mortgage Adviser badge on Credly"
-            >
-              <Image
-                className="adviser__badge"
-                src={`${basePath}/libf-badge.png`}
-                alt="LIBF Certified Mortgage Adviser badge — click to verify on Credly"
-                loading="lazy"
-                width={84}
-                height={84}
-              />
-            </a>
+            <div className="adviser__badges">
+              <a
+                href={siteConfig.libfBadgeVerifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="adviser__badge-link"
+                aria-label="Verify LIBF Certified Mortgage Adviser badge on Credly"
+              >
+                <Image
+                  className="adviser__badge"
+                  src={`${basePath}/libf-badge.png`}
+                  alt="LIBF Certified Mortgage Adviser badge — click to verify on Credly"
+                  loading="lazy"
+                  width={84}
+                  height={84}
+                />
+              </a>
+              <CpspBadge />
+            </div>
           </div>
           <div className="adviser__content">
             <div className="section-label">Who you&apos;re working with</div>
