@@ -178,7 +178,7 @@ export default function Commercial() {
             <h2 className="section-title">Naveed Mirza CeMAP, BEng</h2>
             <p className="adviser__role">Founder &amp; Director</p>
             <p className="adviser__credential">
-              CeMAP qualified through the London Institute of Banking &amp; Finance (LIBF)
+              CeMAP and CPSP qualified through the London Institute of Banking &amp; Finance (LIBF)
             </p>
             <p>
               Naveed founded Rockgate Capital after 25 years in property development, as a landlord
