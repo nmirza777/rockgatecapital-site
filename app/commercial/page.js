@@ -175,7 +175,7 @@ export default function Commercial() {
           </div>
           <div className="adviser__content">
             <div className="section-label">Who you&apos;re working with</div>
-            <h2 className="section-title">Naveed Mirza CeMAP, BEng</h2>
+            <h2 className="section-title">Naveed Mirza <span className="adviser__letters">CeMAP, CPSP, BEng</span></h2>
             <p className="adviser__role">Founder &amp; Director</p>
             <p className="adviser__credential">
               CeMAP and CPSP qualified through the London Institute of Banking &amp; Finance (LIBF)
